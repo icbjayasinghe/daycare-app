@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import {
   DayCareEnrollmentDto,
   EnrollmentStatus,
 } from 'src/app/models/enrollment.model';
 import { EnrollmentService } from 'src/app/services/enrollment.service';
+import { AddPaymentEnrollmentComponent } from '../../dialog/add-payment-enrollment/add-payment-enrollment.component';
 
 @Component({
   selector: 'app-current-student',
@@ -16,7 +18,10 @@ export class CurrentStudentComponent implements OnInit {
   loading = false;
   errorMessage = '';
 
-  constructor(private readonly enrollmentService: EnrollmentService) {}
+  constructor(
+    private readonly enrollmentService: EnrollmentService,
+    private readonly dialog: MatDialog,
+  ) {}
 
   ngOnInit(): void {
     this.loadCompletedEnrollments();
@@ -49,5 +54,16 @@ export class CurrentStudentComponent implements OnInit {
           this.loading = false;
         },
       });
+  }
+
+  openPaymentEnrollment(enrollment: DayCareEnrollmentDto): void {
+    this.dialog.open(AddPaymentEnrollmentComponent, {
+      width: 'min(560px, 94vw)',
+      maxHeight: '90vh',
+      data: {
+        enrollment,
+        daycareEmail: this.daycareEmail,
+      },
+    });
   }
 }

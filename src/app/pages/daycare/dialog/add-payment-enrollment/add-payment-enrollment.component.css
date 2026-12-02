@@ -1,0 +1,71 @@
+.dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding-top: 8px;
+}
+
+.child-name,
+.state-message,
+.error-message {
+  margin: 0;
+}
+
+.child-name {
+  color: #52665c;
+  font-size: 14px;
+}
+
+.state-message {
+  padding: 12px 14px;
+  border-radius: 4px;
+  background: #f1f5f2;
+  color: #52665c;
+  font-size: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  color: #111827;
+  font: inherit;
+  font-weight: 400;
+}
+
+.form-field select {
+  min-height: 40px;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+  border-color: #2e7d32;
+  outline: 2px solid #a5d6a7;
+}
+
+.field-error,
+.error-message {
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+@media (max-width: 480px) {
+  .dialog-content {
+    max-width: 100%;
+  }
+}

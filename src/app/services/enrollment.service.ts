@@ -6,6 +6,7 @@ import {
   DayCareEnrollmentDto,
   EnrollmentStatus,
 } from '../models/enrollment.model';
+import { ChildPaymentEnrollmentsDto } from '../models/child-payment-enrolment.model';
 
 @Injectable({
   providedIn: 'root',
@@ -48,6 +49,15 @@ export class EnrollmentService {
     return this.http.put<DayCareEnrollmentDto>(
       `${environment.baseUrl}/api/enrollment`,
       updatedEnrollment,
+    );
+  }
+
+  enrollPayment(
+    enrollment: ChildPaymentEnrollmentsDto,
+  ): Observable<ChildPaymentEnrollmentsDto> {
+    return this.http.post<ChildPaymentEnrollmentsDto>(
+      `${environment.baseUrl}/api/child-payment-enrollments`,
+      enrollment,
     );
   }
 }

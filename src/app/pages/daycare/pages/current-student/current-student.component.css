@@ -48,6 +48,37 @@ h1 {
   cursor: pointer;
 }
 
+.enroll-payment-button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #477563;
+  border-radius: 4px;
+  background: #477563;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.enroll-payment-button:hover:not(:disabled) {
+  border-color: #315d4b;
+  background: #315d4b;
+}
+
+.enroll-payment-button:focus-visible {
+  outline: 2px solid #8fc5a6;
+  outline-offset: 2px;
+}
+
+.enroll-payment-button:disabled {
+  border-color: #cbd8d1;
+  background: #e6ece8;
+  color: #718079;
+  cursor: not-allowed;
+}
+
 .table-container {
   overflow-x: auto;
   border: 1px solid #dce5df;

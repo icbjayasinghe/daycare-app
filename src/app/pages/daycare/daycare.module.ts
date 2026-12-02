@@ -17,6 +17,7 @@ import { DaycareConfigComponent } from './dialog/daycare-config/daycare-config.c
 import { FundingProgramsComponent } from './pages/funding-programs/funding-programs.component';
 import { ManualInvoiceComponent } from './pages/manual-invoice/manual-invoice.component';
 import { AutoInvoiceComponent } from './pages/auto-invoice/auto-invoice.component';
+import { AddPaymentEnrollmentComponent } from './dialog/add-payment-enrollment/add-payment-enrollment.component';
 
 @NgModule({
   declarations: [
@@ -33,6 +34,7 @@ import { AutoInvoiceComponent } from './pages/auto-invoice/auto-invoice.componen
     FundingProgramsComponent,
     ManualInvoiceComponent,
     AutoInvoiceComponent,
+    AddPaymentEnrollmentComponent,
   ],
   imports: [
     CommonModule,

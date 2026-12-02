@@ -1,0 +1,81 @@
+<h2 mat-dialog-title>Enroll in a fee plan</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content class="dialog-content">
+    <p class="child-name">
+      Child: <strong>{{ childName || "—" }}</strong>
+    </p>
+
+    <p *ngIf="loading" class="state-message" role="status">
+      Loading active fee plans...
+    </p>
+
+    <p
+      *ngIf="!loading && !errorMessage && feePlans.length === 0"
+      class="state-message"
+      role="status"
+    >
+      There are no active fee plans available.
+    </p>
+
+    <ng-container *ngIf="!loading && feePlans.length > 0">
+      <label class="form-field">
+        <span>Fee plan</span>
+        <select formControlName="feePlanId" required>
+          <option [ngValue]="0" disabled>Select a fee plan</option>
+          <option *ngFor="let feePlan of feePlans" [ngValue]="feePlan.id">
+            {{ feePlan.name }} — {{ feePlan.feePlanType }} —
+            {{ feePlan.amount | currency }}
+          </option>
+        </select>
+        <small
+          *ngIf="
+            form.controls['feePlanId'].touched &&
+            form.controls['feePlanId'].hasError('min')
+          "
+          class="field-error"
+        >
+          Select a fee plan.
+        </small>
+      </label>
+
+      <label class="form-field">
+        <span>Enrollment date</span>
+        <input type="date" formControlName="enrollmentDate" required />
+        <small
+          *ngIf="
+            form.controls['enrollmentDate'].touched &&
+            form.controls['enrollmentDate'].hasError('required')
+          "
+          class="field-error"
+        >
+          Choose an enrollment date.
+        </small>
+      </label>
+
+      <label class="form-field">
+        <span>Notes</span>
+        <textarea rows="3" formControlName="notes"></textarea>
+      </label>
+    </ng-container>
+
+    <p *ngIf="errorMessage" class="error-message" role="alert">
+      {{ errorMessage }}
+    </p>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button type="button" mat-button [disabled]="saving" (click)="close()">
+      Cancel
+    </button>
+    <button
+      *ngIf="!loading && feePlans.length > 0"
+      type="submit"
+      mat-flat-button
+      color="primary"
+      [disabled]="saving"
+    >
+      {{ saving ? "Saving..." : "Enroll Payment" }}
+    </button>
+  </mat-dialog-actions>
+</form>
