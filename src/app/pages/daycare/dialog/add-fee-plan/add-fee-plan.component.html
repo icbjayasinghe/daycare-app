@@ -19,23 +19,51 @@
     </label>
 
     <label class="form-field">
-      <span>Monthly fee</span>
+      <span>Amount</span>
       <input
         type="number"
-        formControlName="monthlyFee"
+        formControlName="amount"
         min="0"
         step="0.01"
         required
       />
       <small
         *ngIf="
-          form.controls['monthlyFee'].touched &&
-          form.controls['monthlyFee'].hasError('min')
+          form.controls['amount'].touched &&
+          form.controls['amount'].hasError('min')
         "
         class="field-error"
       >
-        Monthly fee cannot be negative.
+        Amount cannot be negative.
       </small>
+    </label>
+
+    <label class="form-field">
+      <span>Hours per day</span>
+      <input
+        type="number"
+        formControlName="hoursPerDay"
+        min="0.01"
+        step="0.01"
+        required
+      />
+      <small
+        *ngIf="
+          form.controls['hoursPerDay'].touched &&
+          form.controls['hoursPerDay'].hasError('min')
+        "
+        class="field-error"
+      >
+        Hours per day must be greater than zero.
+      </small>
+    </label>
+
+    <label class="form-field">
+      <span>Fee plan type</span>
+      <select formControlName="feePlanType" required>
+        <option [value]="FeePlanType.HOURLY">Hourly</option>
+        <option [value]="FeePlanType.MONTHLY">Monthly</option>
+      </select>
     </label>
 
     <div class="date-fields">

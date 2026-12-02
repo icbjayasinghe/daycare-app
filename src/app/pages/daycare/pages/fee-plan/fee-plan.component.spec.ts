@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { of } from 'rxjs';
-import { FeePlanDto } from 'src/app/models/fee-plan.model';
+import { FeePlanDto, FeePlanType } from 'src/app/models/fee-plan.model';
 import { DaycareService } from 'src/app/services/daycare.service';
 import { PaymentService } from 'src/app/services/payment.service';
 import { AddFeePlanComponent } from '../../dialog/add-fee-plan/add-fee-plan.component';
@@ -20,7 +20,9 @@ describe('FeePlanComponent', () => {
       daycareId: 42,
       name: 'Full-time care',
       description: 'Weekday care',
-      monthlyFee: 900,
+      amount: 900,
+      hoursPerDay: 8,
+      feePlanType: FeePlanType.MONTHLY,
       effectiveFrom: '2026-01-01',
       active: true,
     },

@@ -48,7 +48,9 @@
         <tr>
           <th scope="col">Name</th>
           <th scope="col">Description</th>
-          <th scope="col">Monthly fee</th>
+          <th scope="col">Amount</th>
+          <th scope="col">Hours per day</th>
+          <th scope="col">Type</th>
           <th scope="col">Effective from</th>
           <th scope="col">Effective to</th>
           <th scope="col">Status</th>
@@ -60,11 +62,13 @@
           <td>{{ feePlan.description || "—" }}</td>
           <td>
             {{
-              feePlan.monthlyFee !== undefined
-                ? (feePlan.monthlyFee | currency)
+              feePlan.amount !== undefined
+                ? (feePlan.amount | currency)
                 : "—"
             }}
           </td>
+          <td>{{ feePlan.hoursPerDay }}</td>
+          <td>{{ feePlan.feePlanType || "—" }}</td>
           <td>
             {{
               feePlan.effectiveFrom

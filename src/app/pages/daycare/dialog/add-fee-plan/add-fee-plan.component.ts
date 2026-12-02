@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { switchMap } from 'rxjs';
-import { FeePlanDto } from 'src/app/models/fee-plan.model';
+import { FeePlanDto, FeePlanType } from 'src/app/models/fee-plan.model';
 import { DaycareService } from 'src/app/services/daycare.service';
 import { PaymentService } from 'src/app/services/payment.service';
 
@@ -12,6 +12,7 @@ import { PaymentService } from 'src/app/services/payment.service';
   styleUrls: ['./add-fee-plan.component.css'],
 })
 export class AddFeePlanComponent {
+  readonly FeePlanType = FeePlanType;
   readonly form: FormGroup;
   saving = false;
   errorMessage = '';
@@ -25,7 +26,9 @@ export class AddFeePlanComponent {
     this.form = formBuilder.nonNullable.group({
       name: ['', Validators.required],
       description: [''],
-      monthlyFee: [0, [Validators.required, Validators.min(0)]],
+      amount: [0, [Validators.required, Validators.min(0)]],
+      hoursPerDay: [0, [Validators.required, Validators.min(0.01)]],
+      feePlanType: [FeePlanType.MONTHLY, Validators.required],
       effectiveFrom: ['', Validators.required],
       effectiveTo: [''],
       active: [true],
@@ -61,7 +64,9 @@ export class AddFeePlanComponent {
             daycareId,
             name: value.name.trim(),
             description: value.description.trim() || undefined,
-            monthlyFee: value.monthlyFee,
+            amount: value.amount,
+            hoursPerDay: value.hoursPerDay,
+            feePlanType: value.feePlanType,
             effectiveFrom: value.effectiveFrom,
             effectiveTo: value.effectiveTo || null,
             active: value.active,
