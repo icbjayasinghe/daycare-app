@@ -114,4 +114,18 @@ describe('CurrentStudentComponent', () => {
       }),
     );
   });
+
+  it('disables payment enrollment when the child already has payment enabled', () => {
+    component.enrollments = component.enrollments.map((enrollment) =>
+      enrollment.id === 1
+        ? { ...enrollment, paymentEnabled: true }
+        : enrollment,
+    );
+    fixture.detectChanges();
+
+    const button = fixture.nativeElement.querySelector(
+      '.enroll-payment-button',
+    ) as HTMLButtonElement;
+    expect(button.disabled).toBeTrue();
+  });
 });

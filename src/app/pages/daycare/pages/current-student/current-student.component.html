@@ -81,7 +81,9 @@
             <button
               type="button"
               class="enroll-payment-button"
-              [disabled]="!enrollment.child?.id"
+              [disabled]="
+                !enrollment.child?.id || enrollment.paymentEnabled === true
+              "
               (click)="openPaymentEnrollment(enrollment)"
             >
               Enroll Payment

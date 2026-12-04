@@ -16,4 +16,5 @@ export class DayCareEnrollmentDto {
   enrollmentDate?: string;
   endDate?: string | null;
   schedule?: string;
+  paymentEnabled?: boolean = false;
 }
