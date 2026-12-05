@@ -59,12 +59,44 @@
           Join the community
           <mat-icon iconPositionEnd>arrow_forward</mat-icon>
         </button>
-        <mat-menu #menu="matMenu">
-          <button mat-menu-item (click)="openParentDialog()">
-            As a Parent
+        <mat-menu #menu="matMenu" panelClass="membership-menu-panel">
+          <button
+            mat-menu-item
+            class="membership-option"
+            (click)="openParentDialog()"
+          >
+            <mat-icon
+              class="membership-option-icon parent-option-icon"
+              aria-hidden="true"
+            >
+              family_restroom
+            </mat-icon>
+            <span class="membership-option-copy">
+              <strong>For parents</strong>
+              <small>Find and manage your child care</small>
+            </span>
+            <mat-icon class="membership-option-arrow" aria-hidden="true">
+              arrow_forward
+            </mat-icon>
           </button>
-          <button mat-menu-item (click)="openDaycareDialog()">
-            As a Daycare
+          <button
+            mat-menu-item
+            class="membership-option"
+            (click)="openDaycareDialog()"
+          >
+            <mat-icon
+              class="membership-option-icon daycare-option-icon"
+              aria-hidden="true"
+            >
+              child_care
+            </mat-icon>
+            <span class="membership-option-copy">
+              <strong>For daycare providers</strong>
+              <small>Manage your daycare and enrollments</small>
+            </span>
+            <mat-icon class="membership-option-arrow" aria-hidden="true">
+              arrow_forward
+            </mat-icon>
           </button>
         </mat-menu>
       </ng-template>

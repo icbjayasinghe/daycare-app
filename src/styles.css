@@ -15,3 +15,78 @@ button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
+
+.membership-menu-panel.mat-mdc-menu-panel {
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  padding: 8px;
+  border: 1px solid #e8eeea;
+  border-radius: 18px !important;
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(23, 59, 63, 0.16);
+}
+
+.membership-menu-panel .mat-mdc-menu-content {
+  padding: 0;
+}
+
+.membership-menu-panel .mat-mdc-menu-item.membership-option {
+  min-height: 72px;
+  height: auto;
+  padding: 12px;
+  border-radius: 12px;
+  line-height: normal;
+}
+
+.membership-menu-panel .membership-option:hover {
+  background: #f5f8f5;
+}
+
+.membership-option-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  margin: 0 12px 0 0 !important;
+  border-radius: 12px;
+  font-size: 22px;
+}
+
+.parent-option-icon {
+  background: #fbe7df;
+  color: #b95743;
+}
+
+.daycare-option-icon {
+  background: #dfeee5;
+  color: #1a7773;
+}
+
+.membership-option-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  white-space: normal;
+}
+
+.membership-option-copy strong {
+  color: #173b3f;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.membership-option-copy small {
+  color: #647778;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.membership-menu-panel .membership-option-arrow {
+  width: 18px;
+  height: 18px;
+  margin-left: 8px;
+  color: #879694;
+  font-size: 18px;
+}
