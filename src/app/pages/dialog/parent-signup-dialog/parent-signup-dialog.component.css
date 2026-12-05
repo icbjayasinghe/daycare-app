@@ -1,28 +1,80 @@
-.example-small-box, .example-large-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 16px;
-  padding: 16px;
-  border-radius: 8px;
+.dialog-content {
+  width: min(720px, 82vw);
+  max-height: 75vh;
+  padding: 0 8px 12px;
 }
 
-.example-small-box {
-  height: 100px;
-  width: 100px;
+.dialog-form {
+  display: block;
+  padding: 20px 12px 8px;
 }
 
-.example-large-box {
-  height: 300px;
-  width: 300px;
+.tab-intro {
+  margin: 0 0 20px;
+  color: #596579;
 }
 
-.example-form {
-  min-width: 150px;
-  max-width: 500px;
+.form-section + .form-section {
+  margin-top: 12px;
+}
+
+.form-section h3 {
+  margin: 8px 0 14px;
+  color: #27364b;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+.full-width {
   width: 100%;
+  grid-column: 1 / -1;
 }
 
-.example-full-width {
-  width: 100%;
+.address-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.address-street {
+  grid-column: span 2;
+}
+
+.submit-button {
+  min-height: 44px;
+  margin-top: 8px;
+}
+
+.form-success,
+.form-error {
+  margin: 0 0 16px;
+}
+
+.form-success {
+  color: #23734c;
+}
+
+.form-error {
+  margin-top: 12px;
+  color: #b3261e;
+}
+
+@media (max-width: 600px) {
+  .dialog-content {
+    width: auto;
+    max-width: 100%;
+  }
+
+  .form-grid,
+  .address-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .address-street {
+    grid-column: auto;
+  }
 }
