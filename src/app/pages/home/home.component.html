@@ -1,72 +1,118 @@
-<mat-grid-list cols="1" rowHeight="20:1">
-  <mat-grid-tile>
-    <mat-grid-tile-header>
-      <h1>Welcome to SkyHigh Tech Daycare</h1>
-    </mat-grid-tile-header>
-    <!-- src/assets/img/daycare-image-1.jpg -->
-  </mat-grid-tile>
-  <!-- <img src="assets/img/daycare-image-1.jpg" alt="Daycare Image" /> -->
-</mat-grid-list>
-<mat-grid-list cols="3" rowHeight="3:1">
-  <mat-grid-tile colspan="2">
-    <div>
-      <h1>Find a daycare that is convenient and safe for your child</h1>
-
+<main class="home-page">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">
+        <mat-icon aria-hidden="true">verified_user</mat-icon>
+        Trusted childcare, made simple
+      </span>
+      <h1>Find care where your child can <span>shine.</span></h1>
       <p>
-        Choose a daycare that offers a safe environment and fits your daily
-        routine, ensuring comfort and reliability for your child.
-        <!-- src/assets/img/daycare-image-1.jpg -->
+        Discover welcoming, safe and convenient daycare providers near you,
+        and take the first step toward a happier routine.
       </p>
+      <div class="hero-actions">
+        <button mat-flat-button class="primary-action">
+          <mat-icon>search</mat-icon>
+          Find a daycare
+        </button>
+        <button mat-stroked-button class="secondary-action">
+          Learn more
+        </button>
+      </div>
+      <div class="trust-row">
+        <div class="avatar-stack" aria-hidden="true">
+          <span>P</span>
+          <span>M</span>
+          <span>A</span>
+        </div>
+        <div>
+          <strong>Trusted by families</strong>
+          <small>Safe care. Happy little people.</small>
+        </div>
+      </div>
     </div>
-  </mat-grid-tile>
 
-  <mat-grid-tile rowspan="2">
-    <img src="assets/img/daycare-image-1.jpg" alt="Daycare Image" />
-  </mat-grid-tile>
-  <mat-grid-tile colspan="2">
-    <img
-      src="assets/img/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
-      alt="Daycare Image"
-    />
-    <img
-      src="assets/img/GetItOnGooglePlay_Badge_Web_color_English-01.svg"
-      alt="Daycare Image"
-    />
-  </mat-grid-tile>
-</mat-grid-list>
+    <div class="hero-visual" aria-label="A happy child at daycare">
+      <div class="visual-backdrop"></div>
+      <img
+        src="assets/img/daycare-image-1.jpg"
+        alt="Children enjoying a daycare activity"
+      />
+      <div class="floating-card floating-card-top">
+        <span class="floating-icon"><mat-icon>favorite</mat-icon></span>
+        <div>
+          <strong>4.9 / 5</strong>
+          <small>Parent rating</small>
+        </div>
+      </div>
+      <div class="floating-card floating-card-bottom">
+        <span class="floating-icon safe"><mat-icon>health_and_safety</mat-icon></span>
+        <div>
+          <strong>Verified providers</strong>
+          <small>Care you can trust</small>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<mat-grid-list class="count-grid-list" cols="3" rowHeight="3:1">
-  <mat-grid-tile colspan="3" gutterSize="10px">
-    <h1>Our trusted community</h1>
-  </mat-grid-tile>
-  <mat-grid-tile>
-    <mat-card class="count-card" appearance="outlined">
-      <mat-card-header class="center-header">
-        <mat-card-title>Total Registered Daycares</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <p>1500+</p>
-      </mat-card-content>
-    </mat-card>
-  </mat-grid-tile>
-  <mat-grid-tile>
-    <mat-card class="count-card" appearance="outlined">
-      <mat-card-header class="center-header">
-        <mat-card-title>Registered Parent count</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <p>1500+</p>
-      </mat-card-content>
-    </mat-card>
-  </mat-grid-tile>
-  <mat-grid-tile>
-    <mat-card class="count-card" appearance="outlined">
-      <mat-card-header class="center-header">
-        <mat-card-title>Registerd Children count</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <p>1500+</p>
-      </mat-card-content>
-    </mat-card>
-  </mat-grid-tile>
-</mat-grid-list>
+  <section class="app-section">
+    <div class="app-copy">
+      <span class="section-kicker">Daycare in your pocket</span>
+      <h2>Stay close, wherever the day takes you.</h2>
+      <p>
+        Explore providers, manage enrolments and keep every important update
+        close at hand.
+      </p>
+      <div class="store-badges">
+        <img
+          src="assets/img/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
+          alt="Download on the App Store"
+        />
+        <img
+          src="assets/img/GetItOnGooglePlay_Badge_Web_color_English-01.svg"
+          alt="Get it on Google Play"
+        />
+      </div>
+    </div>
+    <div class="feature-list">
+      <article>
+        <span><mat-icon>location_on</mat-icon></span>
+        <div>
+          <h3>Convenient locations</h3>
+          <p>Discover care close to home or work.</p>
+        </div>
+      </article>
+      <article>
+        <span><mat-icon>shield</mat-icon></span>
+        <div>
+          <h3>Safety first</h3>
+          <p>Clear details to help you make confident choices.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="community">
+    <div class="section-heading">
+      <span class="section-kicker">Growing together</span>
+      <h2>Our trusted community</h2>
+    </div>
+    <div class="stats-grid">
+      <article class="stat-card coral">
+        <span class="stat-icon"><mat-icon>apartment</mat-icon></span>
+        <strong>1,500+</strong>
+        <p>Registered daycares</p>
+      </article>
+      <article class="stat-card mint">
+        <span class="stat-icon"><mat-icon>family_restroom</mat-icon></span>
+        <strong>1,500+</strong>
+        <p>Registered parents</p>
+      </article>
+      <article class="stat-card gold">
+        <span class="stat-icon"><mat-icon>child_care</mat-icon></span>
+        <strong>1,500+</strong>
+        <p>Registered children</p>
+      </article>
+    </div>
+  </section>
+</main>

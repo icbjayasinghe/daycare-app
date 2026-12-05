@@ -18,6 +18,7 @@ import { FundingProgramsComponent } from './pages/funding-programs/funding-progr
 import { ManualInvoiceComponent } from './pages/manual-invoice/manual-invoice.component';
 import { AutoInvoiceComponent } from './pages/auto-invoice/auto-invoice.component';
 import { AddPaymentEnrollmentComponent } from './dialog/add-payment-enrollment/add-payment-enrollment.component';
+import { HeaderModule } from '../../static/header/header.module';
 
 @NgModule({
   declarations: [
@@ -42,6 +43,7 @@ import { AddPaymentEnrollmentComponent } from './dialog/add-payment-enrollment/a
     ReactiveFormsModule,
     DaycareRoutingModule,
     MaterialModule,
+    HeaderModule,
   ],
 })
 export class DaycareModule {}

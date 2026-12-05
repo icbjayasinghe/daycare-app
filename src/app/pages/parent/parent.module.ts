@@ -15,6 +15,7 @@ import { ParentProfileComponent } from './pages/parent-profile/parent-profile.co
 import { ApplyChildDialogComponent } from './dialog/apply-child-dialog/apply-child-dialog.component';
 import { ParentApplicationsComponent } from './pages/parent-applications/parent-applications.component';
 import { ViewEnrollmentDialogComponent } from './dialog/view-enrollment-dialog/view-enrollment-dialog.component';
+import { HeaderModule } from '../../static/header/header.module';
 
 @NgModule({
   declarations: [
@@ -34,6 +35,7 @@ import { ViewEnrollmentDialogComponent } from './dialog/view-enrollment-dialog/v
     ParentRoutingModule,
     RouterModule,
     MaterialModule,
+    HeaderModule,
     ReactiveFormsModule,
   ],
 })

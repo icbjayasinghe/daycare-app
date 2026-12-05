@@ -26,5 +26,8 @@
 </div>
 
 <main class="daycare-content" [class.sidebar-collapsed]="!sidebarOpen">
-  <router-outlet></router-outlet>
+  <app-header></app-header>
+  <div class="daycare-page-content">
+    <router-outlet></router-outlet>
+  </div>
 </main>

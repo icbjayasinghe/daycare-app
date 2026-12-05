@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { AuthServiceService } from '../services/auth-service.service';
 
 @Component({
   selector: 'app-pages',
@@ -6,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrls: ['./pages.component.css']
 })
 export class PagesComponent {
-
+  constructor(public authService: AuthServiceService) {}
 }

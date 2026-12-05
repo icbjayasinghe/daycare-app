@@ -1,7 +1,15 @@
-<mat-toolbar>
-  <span *ngIf="!(authService.authenticated$ | async)">
-    <img src="assets/img/skyhigh-tec.png" alt="Logo" class="logo-img" />
-  </span>
+<mat-toolbar
+  class="site-header"
+  [class.authenticated]="authService.authenticated$ | async"
+>
+  <a
+    *ngIf="!(authService.authenticated$ | async)"
+    class="brand"
+    href="/pages/home"
+    aria-label="SkyHigh Tech Daycare home"
+  >
+    <img src="assets/img/skyhigh-tec.png" alt="SkyHigh Tech" class="logo-img" />
+  </a>
 
   <!-- spacer pushes following content to the far right of the toolbar -->
   <span class="spacer" aria-hidden="true"></span>
@@ -41,10 +49,15 @@
       </ng-container>
 
       <ng-template #membershipMenu>
-        <button mat-button>About</button>
-        <button mat-button>Contact</button>
-        <button mat-flat-button color="primary" [matMenuTriggerFor]="menu">
-          Become a member
+        <button mat-button class="nav-link">About</button>
+        <button mat-button class="nav-link">Contact</button>
+        <button
+          mat-flat-button
+          class="member-button"
+          [matMenuTriggerFor]="menu"
+        >
+          Join the community
+          <mat-icon iconPositionEnd>arrow_forward</mat-icon>
         </button>
         <mat-menu #menu="matMenu">
           <button mat-menu-item (click)="openParentDialog()">

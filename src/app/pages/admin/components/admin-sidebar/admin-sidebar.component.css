@@ -11,9 +11,22 @@
   display: block;
   margin: 0 10px 32px;
   color: inherit;
-  font-size: 20px;
   font-weight: 700;
   text-decoration: none;
+}
+
+.brand img {
+  display: block;
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  margin: 0 auto 8px;
+}
+
+.brand span {
+  display: block;
+  text-align: center;
+  font-size: 14px;
 }
 
 nav {
