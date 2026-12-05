@@ -33,6 +33,21 @@ h1 {
   color: #718079;
 }
 
+.tab-count {
+  min-width: 24px;
+  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  margin-left: 8px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #e4f2e9;
+  color: #24664f;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .retry-button {
   margin-bottom: 12px;
   padding: 8px 14px;

@@ -130,6 +130,13 @@ describe('ParentApplicationsComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('Applications');
     expect(fixture.nativeElement.textContent).toContain('Response Received');
     expect(fixture.nativeElement.textContent).toContain('Little Steps');
+    const countElements = fixture.nativeElement.querySelectorAll(
+      '.tab-count',
+    ) as NodeListOf<HTMLElement>;
+    const tabCounts = Array.from(countElements).map((count) =>
+      count.textContent?.trim(),
+    );
+    expect(tabCounts).toEqual(['1', '1']);
   });
 
   it('opens enrollment details in the view-enrollment dialog', () => {

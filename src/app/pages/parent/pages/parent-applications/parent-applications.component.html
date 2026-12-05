@@ -6,7 +6,11 @@
   </header>
 
   <mat-tab-group aria-label="Parent applications and responses">
-    <mat-tab label="Applications">
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <span>Applications</span>
+        <span class="tab-count">{{ applications.length }}</span>
+      </ng-template>
       <button
         *ngIf="applicationsError"
         type="button"
@@ -71,7 +75,11 @@
       </div>
     </mat-tab>
 
-    <mat-tab label="Response Received">
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <span>Response Received</span>
+        <span class="tab-count">{{ enrollments.length }}</span>
+      </ng-template>
       <button
         *ngIf="enrollmentsError"
         type="button"
