@@ -40,9 +40,13 @@
 .daycare-content {
   margin-left: 250px;
   min-height: 100vh;
-  padding: 76px 24px 24px;
+  padding: 0;
   background: #f8fafc;
   transition: margin-left 0.25s ease;
+}
+
+.daycare-page-content {
+  padding: 24px;
 }
 
 .daycare-content.sidebar-collapsed {

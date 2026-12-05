@@ -1,69 +1,92 @@
-mat-grid-tile {
-  background: lightblue;
+:host {
+  position: relative;
+  z-index: 20;
+  display: block;
+  background: #f7f8f2;
 }
 
-/* Logo styling to ensure it fits nicely as a header logo */
+.site-header {
+  width: 100%;
+  height: 140px !important;
+  min-height: 140px;
+  max-width: none;
+  margin: 0;
+  padding: 0 clamp(24px, 4vw, 72px) !important;
+  background: transparent;
+  color: #173b3f;
+  border-bottom: 1px solid rgba(23, 59, 63, 0.07);
+  align-items: center;
+}
+
+.site-header.authenticated {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  max-width: none;
+  height: 72px !important;
+  min-height: 72px;
+  margin: 0;
+  padding: 0 24px !important;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
 .logo-img {
-  height: 300px; /* typical AppBar/logo height */
   width: auto;
+  height: 120px;
+  max-width: 100%;
   display: block;
   object-fit: contain;
-  padding-top: 20px;
 }
 
-/* Responsive: reduce logo size on small screens */
-@media (max-width: 600px) {
-  .logo-img {
-    height: 40px;
-  }
-}
+.spacer { flex: 1 1 auto; }
 
-/* Optional: center the header content inside the mat-grid-tile-header */
-mat-grid-tile-header {
-  display: flex;
-  align-items: center;
-  padding: 8px 16px;
-}
-
-/* Spacer used inside mat-toolbar to push elements to the right */
-.spacer {
-  flex: 1 1 auto;
-}
-
-/* Keep section content vertically centered in the toolbar */
 header section,
-mat-toolbar section,
+.site-header section,
 section {
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-
-
-section {
-  display: flex;
-  align-items: center;
-}
-
-.example-label {
-  font-size: 14px;
-  margin: 0 16px 0 8px;
-  min-width: 120px;
+  gap: 6px;
 }
 
 .example-button-row {
-  max-width: 600px;
+  display: flex;
+  align-items: center;
 }
 
-.example-button-row .mat-mdc-button-base {
-  margin: 8px 8px 8px 0;
+.nav-link {
+  color: #526769 !important;
+  font-weight: 600 !important;
+}
+
+.member-button {
+  height: 46px;
+  margin-left: 8px !important;
+  border-radius: 999px !important;
+  background: #ef765f !important;
+  color: white !important;
+  padding: 0 18px !important;
+  box-shadow: 0 10px 24px rgba(239, 118, 95, 0.18);
+  font-weight: 700 !important;
+}
+
+.member-button mat-icon {
+  margin-left: 6px;
 }
 
 .avatar-button {
   width: 44px;
   height: 44px;
   color: #315b8a;
-  flex: 0 0 auto;
 }
 
 .avatar-button mat-icon {
@@ -76,8 +99,7 @@ section {
   display: flex;
   flex-direction: column;
   line-height: 1.2;
-  margin-left: 4px;
-  margin-right: 12px;
+  margin: 0 12px 0 4px;
 }
 
 .account-area {
@@ -86,22 +108,48 @@ section {
   white-space: nowrap;
 }
 
-.notification-icon {
-  margin-right: 12px;
-  color: #52665c;
-}
+.notification-icon { margin-right: 12px; color: #52665c; }
+.account-name { font-weight: 700; }
+.account-role { font-size: 12px; opacity: 0.75; }
 
-.account-name {
-  font-weight: 500;
-}
-
-.account-role {
-  font-size: 12px;
-  opacity: 0.75;
-}
-
-.example-flex-container {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
+@media (max-width: 620px) {
+  .site-header {
+    height: auto !important;
+    min-height: 150px;
+    padding: 12px 16px !important;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    row-gap: 4px;
+  }
+  .brand {
+    width: 100%;
+    justify-content: center;
+  }
+  .logo-img {
+    width: min(100%, 300px);
+    height: auto;
+  }
+  .spacer { display: none; }
+  .site-header section {
+    width: 100%;
+    justify-content: center;
+  }
+  .nav-link { display: none; }
+  .member-button {
+    height: 42px;
+    padding: 0 12px !important;
+    font-size: 0.82rem;
+  }
+  .member-button mat-icon { display: none; }
+  .site-header.authenticated {
+    height: 64px !important;
+    min-height: 64px;
+    padding: 0 16px !important;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+  }
+  .site-header.authenticated section {
+    width: auto;
+  }
 }

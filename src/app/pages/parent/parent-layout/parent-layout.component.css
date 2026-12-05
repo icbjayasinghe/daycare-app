@@ -1,5 +1,10 @@
-.parent-content {
+.parent-shell {
   margin-left: 250px;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.parent-content {
   min-height: 100vh;
   padding: 24px;
   background: #f8fafc;

@@ -51,6 +51,10 @@ describe('HeaderComponent', () => {
     ).toBeTruthy();
   });
 
+  it('hides the SkyHigh logo when the user is logged in', () => {
+    expect(fixture.nativeElement.querySelector('.brand')).toBeNull();
+  });
+
   it('hides the notification icon when the user is logged out', () => {
     authenticated$.next(false);
     fixture.detectChanges();
@@ -58,5 +62,6 @@ describe('HeaderComponent', () => {
     expect(
       fixture.nativeElement.querySelector('.notification-icon'),
     ).toBeNull();
+    expect(fixture.nativeElement.querySelector('.brand')).toBeTruthy();
   });
 });

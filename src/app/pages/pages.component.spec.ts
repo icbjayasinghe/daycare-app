@@ -1,4 +1,8 @@
+import { CommonModule } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
+import { AuthServiceService } from '../services/auth-service.service';
 
 import { PagesComponent } from './pages.component';
 
@@ -8,7 +12,15 @@ describe('PagesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PagesComponent ]
+      imports: [CommonModule],
+      declarations: [PagesComponent],
+      providers: [
+        {
+          provide: AuthServiceService,
+          useValue: { authenticated$: new BehaviorSubject(false) },
+        },
+      ],
+      schemas: [NO_ERRORS_SCHEMA],
     })
     .compileComponents();
 
