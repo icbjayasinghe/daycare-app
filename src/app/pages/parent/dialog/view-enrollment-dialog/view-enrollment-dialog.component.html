@@ -82,7 +82,7 @@
     [disabled]="saving"
     (click)="updateStatus(EnrollmentStatus.COMPLETED)"
   >
-    {{ saving ? "Updating..." : "Accept" }}
+    {{ saving ? "Updating..." : "Accept Enrollment" }}
   </button>
   <button mat-button type="button" [disabled]="saving" (click)="close()">
     Close
