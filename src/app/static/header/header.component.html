@@ -20,9 +20,25 @@
         *ngIf="authService.authenticated$ | async; else membershipMenu"
       >
         <span class="account-area">
-          <mat-icon class="notification-icon" aria-label="Notifications">
-            notifications
-          </mat-icon>
+          <span class="notification-icon-wrapper">
+            <mat-icon
+              class="notification-icon"
+              [attr.aria-label]="
+                notificationCount
+                  ? 'Notifications, ' + notificationCount + ' unread'
+                  : 'Notifications'
+              "
+            >
+              notifications
+            </mat-icon>
+            <span
+              *ngIf="notificationCount > 0"
+              class="notification-count"
+              aria-hidden="true"
+            >
+              {{ notificationCount > 99 ? '99+' : notificationCount }}
+            </span>
+          </span>
           <button
             mat-icon-button
             class="avatar-button"

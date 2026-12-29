@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject } from 'rxjs';
 import { LoginResponse } from '../models/login-response.model';
 import { environment } from 'src/environments/environment';
+import { NotificationSocketService } from './notification-socket-service.service';
 
 export interface ParentProfile {
   givenName: string;
@@ -41,8 +42,14 @@ export class AuthServiceService {
   );
   readonly profile$ = this.profileSubject.asObservable();
 
-  constructor(private http: HttpClient) {
+  constructor(
+    private http: HttpClient,
+    private notificationSocket: NotificationSocketService,
+  ) {
     this.refreshSessionState();
+    if (this.hasAuthenticatedAccess()) {
+      this.connectNotificationSocket();
+    }
   }
 
   login(email: string, password: string) {
@@ -93,6 +100,7 @@ export class AuthServiceService {
     localStorage.setItem(this.tokenKey, token);
     localStorage.setItem(this.emailKey, email.trim());
     this.refreshSessionState();
+    this.connectNotificationSocket();
     return true;
   }
 
@@ -121,9 +129,22 @@ export class AuthServiceService {
   }
 
   logout(): void {
+    this.notificationSocket.disconnect();
     localStorage.removeItem(this.tokenKey);
     localStorage.removeItem(this.emailKey);
     this.clearSessionState();
+  }
+
+  private connectNotificationSocket(): void {
+    this.notificationSocket.connect(() => {
+      const token = localStorage.getItem(this.tokenKey);
+      if (!token) {
+        throw new Error(
+          'Cannot connect notification socket without an access token.',
+        );
+      }
+      return token;
+    });
   }
 
   private refreshSessionState(): void {

@@ -2,15 +2,29 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 import { AuthServiceService } from './auth-service.service';
+import { NotificationSocketService } from './notification-socket-service.service';
 
 describe('AuthServiceService', () => {
   let service: AuthServiceService;
+  let notificationSocket: jasmine.SpyObj<NotificationSocketService>;
 
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
+      providers: [
+        {
+          provide: NotificationSocketService,
+          useValue: jasmine.createSpyObj('NotificationSocketServiceService', [
+            'connect',
+            'disconnect',
+          ]),
+        },
+      ],
     });
+    notificationSocket = TestBed.inject(
+      NotificationSocketService,
+    ) as jasmine.SpyObj<NotificationSocketService>;
     service = TestBed.inject(AuthServiceService);
   });
 
@@ -28,10 +42,12 @@ describe('AuthServiceService', () => {
         ' parent@example.com ',
       ),
     ).toBeTrue();
+    expect(notificationSocket.connect).toHaveBeenCalled();
     expect(localStorage.getItem('userEmail')).toBe('parent@example.com');
 
     service.logout();
 
+    expect(notificationSocket.disconnect).toHaveBeenCalled();
     expect(localStorage.getItem('userEmail')).toBeNull();
   });
 

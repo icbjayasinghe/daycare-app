@@ -108,7 +108,39 @@ section {
   white-space: nowrap;
 }
 
-.notification-icon { margin-right: 12px; color: #52665c; }
+.notification-icon-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: 12px;
+}
+
+.notification-icon {
+  color: #52665c;
+}
+
+.notification-count {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  background: #ef765f;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
 .account-name { font-weight: 700; }
 .account-role { font-size: 12px; opacity: 0.75; }
 
