@@ -5,7 +5,11 @@
     <p>Review your daycare applications and enrollment responses.</p>
   </header>
 
-  <mat-tab-group aria-label="Parent applications and responses">
+  <mat-tab-group
+    aria-label="Parent applications and responses"
+    [selectedIndex]="selectedTabIndex"
+    (selectedIndexChange)="selectedTabIndex = $event"
+  >
     <mat-tab>
       <ng-template mat-tab-label>
         <span>Applications</span>
@@ -30,13 +34,19 @@
         {{ applicationsError }}
       </p>
       <p
-        *ngIf="!applicationsLoading && !applicationsError && applications.length === 0"
+        *ngIf="
+          !applicationsLoading &&
+          !applicationsError &&
+          applications.length === 0
+        "
         class="state-message"
       >
         You have not applied to any daycares yet.
       </p>
       <div
-        *ngIf="!applicationsLoading && !applicationsError && applications.length > 0"
+        *ngIf="
+          !applicationsLoading && !applicationsError && applications.length > 0
+        "
         class="table-container"
       >
         <table>
@@ -52,7 +62,8 @@
             <tr *ngFor="let application of applications">
               <th scope="row">{{ application.dayCare.name }}</th>
               <td>
-                {{ application.child.firstName }} {{ application.child.lastName }}
+                {{ application.child.firstName }}
+                {{ application.child.lastName }}
               </td>
               <td>
                 {{
@@ -99,13 +110,17 @@
         {{ enrollmentsError }}
       </p>
       <p
-        *ngIf="!enrollmentsLoading && !enrollmentsError && enrollments.length === 0"
+        *ngIf="
+          !enrollmentsLoading && !enrollmentsError && enrollments.length === 0
+        "
         class="state-message"
       >
         No daycare enrollments have been received yet.
       </p>
       <div
-        *ngIf="!enrollmentsLoading && !enrollmentsError && enrollments.length > 0"
+        *ngIf="
+          !enrollmentsLoading && !enrollmentsError && enrollments.length > 0
+        "
         class="table-container"
       >
         <table>
@@ -147,7 +162,10 @@
                   type="button"
                   class="inquire-button"
                   (click)="viewEnrollment(enrollment)"
-                  [attr.aria-label]="'View enrollment details for ' + (enrollment.daycare?.name || 'daycare')"
+                  [attr.aria-label]="
+                    'View enrollment details for ' +
+                    (enrollment.daycare?.name || 'daycare')
+                  "
                 >
                   View details
                 </button>

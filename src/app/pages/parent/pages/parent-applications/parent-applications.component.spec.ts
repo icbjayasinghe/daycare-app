@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { of } from 'rxjs';
 import {
   ApplicationStatus,
@@ -83,10 +84,9 @@ describe('ParentApplicationsComponent', () => {
     );
     enrollmentService.getMyEnrollmentsByStatus.and.returnValue(of(enrollments));
     dialog = jasmine.createSpyObj<MatDialog>('MatDialog', ['open']);
-    dialogRef = jasmine.createSpyObj<MatDialogRef<ViewEnrollmentDialogComponent>>(
-      'MatDialogRef',
-      ['afterClosed', 'close'],
-    );
+    dialogRef = jasmine.createSpyObj<
+      MatDialogRef<ViewEnrollmentDialogComponent>
+    >('MatDialogRef', ['afterClosed', 'close']);
     dialogRef.afterClosed.and.returnValue(of(undefined));
     dialog.open.and.returnValue(dialogRef);
 
@@ -97,6 +97,12 @@ describe('ParentApplicationsComponent', () => {
         { provide: ApplicationService, useValue: applicationService },
         { provide: EnrollmentService, useValue: enrollmentService },
         { provide: MatDialog, useValue: dialog },
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: { queryParamMap: convertToParamMap({}) },
+          },
+        },
       ],
     }).compileComponents();
 
@@ -148,5 +154,24 @@ describe('ParentApplicationsComponent', () => {
         data: enrollments[0],
       }),
     );
+  });
+
+  it('selects responses and opens the referenced enrollment from route params', async () => {
+    const route = TestBed.inject(ActivatedRoute);
+    (route.snapshot as any).queryParamMap = convertToParamMap({
+      tab: 'responses',
+      enrollmentId: '3',
+    });
+    const routedFixture = TestBed.createComponent(ParentApplicationsComponent);
+    const routedComponent = routedFixture.componentInstance;
+    routedFixture.detectChanges();
+    await routedFixture.whenStable();
+
+    expect(routedComponent.selectedTabIndex).toBe(1);
+    expect(dialog.open).toHaveBeenCalledWith(
+      ViewEnrollmentDialogComponent,
+      jasmine.objectContaining({ data: enrollments[0] }),
+    );
+    routedFixture.destroy();
   });
 });

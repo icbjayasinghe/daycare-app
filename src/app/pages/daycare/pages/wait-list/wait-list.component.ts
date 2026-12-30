@@ -165,6 +165,11 @@ export class WaitListComponent implements OnInit {
           },
           { label: 'REJECT', status: ApplicationStatus.REJECTED },
         ];
+      case ApplicationStatus.WITHDRAWN:
+        return [
+          { label: 'PENDING', status: ApplicationStatus.PENDING },
+          { label: 'WAITLIST', status: ApplicationStatus.WAITLISTED },
+        ];
       default:
         return [];
     }

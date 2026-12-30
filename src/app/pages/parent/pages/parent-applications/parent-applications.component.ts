@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import {
-  DayCareApplicationDto,
-} from 'src/app/models/daycare-application.model';
+import { ActivatedRoute } from '@angular/router';
+import { DayCareApplicationDto } from 'src/app/models/daycare-application.model';
 import { DayCareEnrollmentDto } from 'src/app/models/enrollment.model';
 import { ApplicationService } from 'src/app/services/application.service';
 import { EnrollmentService } from 'src/app/services/enrollment.service';
@@ -21,14 +20,29 @@ export class ParentApplicationsComponent implements OnInit {
   enrollmentsLoading = false;
   applicationsError = '';
   enrollmentsError = '';
+  selectedTabIndex = 0;
+  private requestedEnrollmentId: number | null = null;
 
   constructor(
     private readonly applicationService: ApplicationService,
     private readonly enrollmentService: EnrollmentService,
     private readonly dialog: MatDialog,
+    private readonly route: ActivatedRoute,
   ) {}
 
   ngOnInit(): void {
+    const queryParams = this.route.snapshot.queryParamMap;
+    const enrollmentId = Number(queryParams.get('enrollmentId'));
+    if (Number.isSafeInteger(enrollmentId) && enrollmentId > 0) {
+      this.requestedEnrollmentId = enrollmentId;
+    }
+    if (
+      queryParams.get('tab') === 'responses' ||
+      this.requestedEnrollmentId !== null
+    ) {
+      this.selectedTabIndex = 1;
+    }
+
     this.loadApplications();
     this.loadEnrollments();
   }
@@ -70,6 +84,7 @@ export class ParentApplicationsComponent implements OnInit {
         next: (enrollments) => {
           this.enrollments = enrollments;
           this.enrollmentsLoading = false;
+          this.openRequestedEnrollment();
         },
         error: () => {
           this.enrollmentsError =
@@ -103,5 +118,21 @@ export class ParentApplicationsComponent implements OnInit {
             : currentEnrollment,
         );
       });
+  }
+
+  private openRequestedEnrollment(): void {
+    if (this.requestedEnrollmentId === null) {
+      return;
+    }
+
+    const enrollment = this.enrollments.find(
+      (item) => item.id === this.requestedEnrollmentId,
+    );
+    if (!enrollment) {
+      return;
+    }
+
+    this.requestedEnrollmentId = null;
+    this.viewEnrollment(enrollment);
   }
 }

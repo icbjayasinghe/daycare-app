@@ -163,13 +163,14 @@ describe('HeaderComponent', () => {
     expect(component.notificationCount).toBe(0);
   });
 
-  it('navigates application notifications to the pending wait-list view', () => {
+  it('navigates daycare application notifications to the pending wait-list view', () => {
     notificationService.getMyNotifications.and.returnValue(
       of([
         {
           id: 9,
           title: 'New application',
           notificationType: 'APPLICATION',
+          recipientType: 'DAYCARE',
           isRead: true,
         },
       ]),
@@ -188,6 +189,36 @@ describe('HeaderComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith([
       '/pages/daycare/waiting-list',
     ]);
+  });
+
+  it('routes parent application notifications to response details', () => {
+    notificationService.getMyNotifications.and.returnValue(
+      of([
+        {
+          id: 10,
+          title: 'Enrollment response',
+          notificationType: 'APPLICATION',
+          recipientType: 'PARENT',
+          referenceId: 3,
+          isRead: true,
+        },
+      ]),
+    );
+    const trigger = fixture.nativeElement.querySelector(
+      '.notification-trigger',
+    ) as HTMLButtonElement;
+    trigger.click();
+    fixture.detectChanges();
+
+    const item = fixture.nativeElement.querySelector(
+      '.notification-item',
+    ) as HTMLButtonElement;
+    item.click();
+
+    expect(router.navigate).toHaveBeenCalledWith(
+      ['/pages/parent/applications'],
+      { queryParams: { tab: 'responses', enrollmentId: 3 } },
+    );
   });
 
   it('hides the notification icon when the user is logged out', () => {

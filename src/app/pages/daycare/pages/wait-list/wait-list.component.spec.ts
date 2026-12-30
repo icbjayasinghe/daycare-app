@@ -198,7 +198,7 @@ describe('WaitListComponent', () => {
     );
   });
 
-  it('provides status actions for pending, waitlisted, and accepted applications', () => {
+  it('provides status actions for pending, waitlisted, accepted, and withdrawn applications', () => {
     expect(
       component
         .getStatusActions(applications[0])
@@ -218,6 +218,13 @@ describe('WaitListComponent', () => {
         .getStatusActions(applications[0])
         .map((action) => action.label),
     ).toEqual(['ENROLL', 'ACCEPT', 'REJECT']);
+
+    applications[0].status = ApplicationStatus.WITHDRAWN;
+    expect(
+      component
+        .getStatusActions(applications[0])
+        .map((action) => action.status),
+    ).toEqual([ApplicationStatus.PENDING, ApplicationStatus.WAITLISTED]);
   });
 
   it('does not offer actions for rejected applications', () => {

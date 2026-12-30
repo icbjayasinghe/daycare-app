@@ -109,6 +109,16 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   private navigateForNotification(notification: NotificationDto): void {
     if (notification.notificationType === 'APPLICATION') {
+      if (notification.recipientType === 'PARENT') {
+        this.router.navigate(['/pages/parent/applications'], {
+          queryParams: {
+            tab: 'responses',
+            enrollmentId: notification.referenceId ?? undefined,
+          },
+        });
+        return;
+      }
+
       this.router.navigate(['/pages/daycare/waiting-list']);
       return;
     }
