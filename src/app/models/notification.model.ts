@@ -1,6 +1,12 @@
 export type RecipientType = 'PARENT' | 'DAYCARE' | 'STAFF';
 
-export type NotificationType = string;
+export type NotificationType =
+  | 'APPLICATION'
+  | 'PAYMENT'
+  | 'ENROLLMENT'
+  | 'MESSAGE'
+  | 'DOCUMENT'
+  | 'SYSTEM';
 
 export interface NotificationDto {
   id?: number;

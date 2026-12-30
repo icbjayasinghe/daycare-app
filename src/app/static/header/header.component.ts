@@ -97,17 +97,22 @@ export class HeaderComponent implements OnInit, OnDestroy {
         .subscribe({
           next: (updatedNotification) => {
             this.setNotificationRead(notification.id!, updatedNotification);
-            this.navigateToHome();
+            this.navigateForNotification(notification);
           },
-          error: () => this.navigateToHome(),
+          error: () => this.navigateForNotification(notification),
         });
       return;
     }
 
-    this.navigateToHome();
+    this.navigateForNotification(notification);
   }
 
-  private navigateToHome(): void {
+  private navigateForNotification(notification: NotificationDto): void {
+    if (notification.notificationType === 'APPLICATION') {
+      this.router.navigate(['/pages/daycare/waiting-list']);
+      return;
+    }
+
     const homeRoute = this.authService.getRoleHomeRoute();
     if (homeRoute) {
       this.router.navigate([homeRoute]);
@@ -140,14 +145,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
       type: RecipientType;
     }>;
     if (profile.role === 'PARENT') {
-      recipient$ = this.parentService
-        .getMyParent(email)
-        .pipe(
-          map((parent) => ({
-            id: this.toRecipientId(parent.id),
-            type: 'PARENT',
-          })),
-        );
+      recipient$ = this.parentService.getMyParent(email).pipe(
+        map((parent) => ({
+          id: this.toRecipientId(parent.id),
+          type: 'PARENT',
+        })),
+      );
     } else if (profile.role === 'PROVIDER') {
       recipient$ = this.daycareService.getMyDaycare(email).pipe(
         map((daycare) => ({
