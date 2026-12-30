@@ -11,7 +11,9 @@ export interface ParentProfile {
   role: string;
 }
 
-export interface AccountProfile extends ParentProfile {}
+export interface AccountProfile extends ParentProfile {
+  id?: number;
+}
 
 export type UserRole = 'PARENT' | 'ADMIN' | 'PROVIDER';
 
@@ -189,6 +191,7 @@ export class AuthServiceService {
       typeof payload.name === 'string' ? payload.name.trim() : '';
     const [firstFromName = '', ...lastNameParts] = fullName.split(/\s+/);
     return {
+      id: this.readAccountId(payload),
       givenName:
         payload.given_name ??
         payload.givenName ??
@@ -203,6 +206,25 @@ export class AuthServiceService {
         lastNameParts.join(' '),
       role,
     };
+  }
+
+  private readAccountId(payload: any): number | undefined {
+    const candidate =
+      payload.id ??
+      payload.userId ??
+      payload.user_id ??
+      payload.staffId ??
+      payload.staff_id ??
+      payload.sub;
+    const id =
+      typeof candidate === 'number'
+        ? candidate
+        : typeof candidate === 'string' && /^\d+$/.test(candidate.trim())
+          ? Number(candidate)
+          : undefined;
+    return typeof id === 'number' && Number.isSafeInteger(id) && id > 0
+      ? id
+      : undefined;
   }
 
   private readParentProfile(token: string): ParentProfile | null {

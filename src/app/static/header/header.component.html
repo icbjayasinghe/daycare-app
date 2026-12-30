@@ -21,23 +21,90 @@
       >
         <span class="account-area">
           <span class="notification-icon-wrapper">
-            <mat-icon
-              class="notification-icon"
+            <button
+              mat-icon-button
+              class="notification-trigger"
+              type="button"
+              [attr.aria-expanded]="notificationsOpen"
               [attr.aria-label]="
                 notificationCount
                   ? 'Notifications, ' + notificationCount + ' unread'
                   : 'Notifications'
               "
+              (click)="toggleNotifications($event)"
             >
-              notifications
-            </mat-icon>
+              <mat-icon class="notification-icon" aria-hidden="true">
+                notifications
+              </mat-icon>
+            </button>
             <span
               *ngIf="notificationCount > 0"
               class="notification-count"
               aria-hidden="true"
             >
-              {{ notificationCount > 99 ? '99+' : notificationCount }}
+              {{ notificationCount > 99 ? "99+" : notificationCount }}
             </span>
+            <section
+              *ngIf="notificationsOpen"
+              class="notification-panel"
+              aria-label="Notifications"
+              (click)="$event.stopPropagation()"
+            >
+              <header class="notification-panel-header">
+                <h2>Notifications</h2>
+                <button
+                  mat-icon-button
+                  type="button"
+                  aria-label="Close notifications"
+                  (click)="closeNotifications()"
+                >
+                  <mat-icon>close</mat-icon>
+                </button>
+              </header>
+              <p *ngIf="notificationLoading" class="notification-status">
+                Loading notifications...
+              </p>
+              <p *ngIf="notificationError" class="notification-status error">
+                {{ notificationError }}
+              </p>
+              <p
+                *ngIf="
+                  !notificationLoading &&
+                  !notificationError &&
+                  !notifications.length
+                "
+                class="notification-status"
+              >
+                No notifications yet.
+              </p>
+              <ul *ngIf="notifications.length" class="notification-list">
+                <li *ngFor="let notification of notifications">
+                  <button
+                    type="button"
+                    class="notification-item"
+                    [class.unread]="notification.isRead !== true"
+                    (click)="openNotification(notification)"
+                  >
+                    <span
+                      *ngIf="notification.isRead !== true"
+                      class="unread-indicator"
+                      aria-label="Unread"
+                    ></span>
+                    <span class="notification-copy">
+                      <strong class="notification-title">
+                        {{ notification.title || "Notification" }}
+                      </strong>
+                      <span class="notification-message">
+                        {{ notification.message }}
+                      </span>
+                      <time *ngIf="notification.createdAt">
+                        {{ notification.createdAt | date: "short" }}
+                      </time>
+                    </span>
+                  </button>
+                </li>
+              </ul>
+            </section>
           </span>
           <button
             mat-icon-button

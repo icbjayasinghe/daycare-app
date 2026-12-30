@@ -3,9 +3,12 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { BehaviorSubject, Subject } from 'rxjs';
+import { BehaviorSubject, of, Subject } from 'rxjs';
 import { AuthServiceService } from 'src/app/services/auth-service.service';
+import { DaycareService } from 'src/app/services/daycare.service';
+import { NotificationService } from 'src/app/services/notification.service';
 import { NotificationSocketService } from 'src/app/services/notification-socket-service.service';
+import { ParentService } from 'src/app/services/parent.service';
 import { MaterialModule } from 'src/app/shared/material.module';
 
 import { HeaderComponent } from './header.component';
@@ -15,10 +18,22 @@ describe('HeaderComponent', () => {
   let fixture: ComponentFixture<HeaderComponent>;
   let authenticated$: BehaviorSubject<boolean>;
   let notifications$: Subject<any>;
+  let notificationService: jasmine.SpyObj<NotificationService>;
+  let router: jasmine.SpyObj<Router>;
 
   beforeEach(async () => {
     authenticated$ = new BehaviorSubject<boolean>(true);
     notifications$ = new Subject<any>();
+    localStorage.setItem('userEmail', 'parent@example.com');
+    notificationService = jasmine.createSpyObj('NotificationService', [
+      'getMyNotifications',
+      'markNotificationAsRead',
+    ]);
+    notificationService.getMyNotifications.and.returnValue(of([]));
+    notificationService.markNotificationAsRead.and.callFake((id: number) =>
+      of({ id, isRead: true }),
+    );
+    router = jasmine.createSpyObj('Router', ['navigate']);
     const authService = {
       authenticated$,
       profile$: new BehaviorSubject({
@@ -27,6 +42,7 @@ describe('HeaderComponent', () => {
         role: 'PARENT',
       }),
       logout: jasmine.createSpy('logout'),
+      getRoleHomeRoute: () => '/pages/parent/dashboard',
     };
 
     await TestBed.configureTestingModule({
@@ -34,8 +50,20 @@ describe('HeaderComponent', () => {
       declarations: [HeaderComponent],
       providers: [
         { provide: AuthServiceService, useValue: authService },
-        { provide: MatDialog, useValue: jasmine.createSpyObj('MatDialog', ['open']) },
-        { provide: Router, useValue: jasmine.createSpyObj('Router', ['navigate']) },
+        { provide: NotificationService, useValue: notificationService },
+        {
+          provide: ParentService,
+          useValue: { getMyParent: () => of({ id: 12 }) },
+        },
+        {
+          provide: DaycareService,
+          useValue: { getMyDaycare: () => of({ id: 24 }) },
+        },
+        {
+          provide: MatDialog,
+          useValue: jasmine.createSpyObj('MatDialog', ['open']),
+        },
+        { provide: Router, useValue: router },
         {
           provide: NotificationSocketService,
           useValue: {
@@ -72,6 +100,67 @@ describe('HeaderComponent', () => {
     const badge = fixture.nativeElement.querySelector('.notification-count');
     expect(badge).toBeTruthy();
     expect(badge.textContent.trim()).toBe('2');
+  });
+
+  it('loads five notifications for the signed-in recipient when opened', () => {
+    const trigger = fixture.nativeElement.querySelector(
+      '.notification-trigger',
+    ) as HTMLButtonElement;
+    trigger.click();
+    fixture.detectChanges();
+
+    expect(notificationService.getMyNotifications).toHaveBeenCalledWith(
+      12,
+      'PARENT',
+      5,
+    );
+    expect(
+      fixture.nativeElement.querySelector('.notification-panel'),
+    ).toBeTruthy();
+  });
+
+  it('shows socket notifications at the top and emphasizes unread items', () => {
+    const trigger = fixture.nativeElement.querySelector(
+      '.notification-trigger',
+    ) as HTMLButtonElement;
+    trigger.click();
+    notifications$.next({
+      id: 7,
+      title: 'New update',
+      message: 'A new message arrived.',
+      isRead: false,
+    });
+    fixture.detectChanges();
+
+    const item = fixture.nativeElement.querySelector('.notification-item');
+    expect(item.classList.contains('unread')).toBeTrue();
+    expect(item.querySelector('.unread-indicator')).toBeTruthy();
+    expect(item.textContent).toContain('New update');
+  });
+
+  it('marks an unread notification read before navigating home', () => {
+    notificationService.getMyNotifications.and.returnValue(
+      of([{ id: 8, title: 'Application update', isRead: false }]),
+    );
+    const trigger = fixture.nativeElement.querySelector(
+      '.notification-trigger',
+    ) as HTMLButtonElement;
+    trigger.click();
+    fixture.detectChanges();
+
+    const item = fixture.nativeElement.querySelector(
+      '.notification-item',
+    ) as HTMLButtonElement;
+    item.click();
+    fixture.detectChanges();
+
+    expect(notificationService.markNotificationAsRead).toHaveBeenCalledWith(8);
+    expect(router.navigate).toHaveBeenCalledWith(['/pages/parent/dashboard']);
+    expect(
+      fixture.nativeElement.querySelector('.notification-panel'),
+    ).toBeNull();
+    expect(component.notifications[0].isRead).toBeTrue();
+    expect(component.notificationCount).toBe(0);
   });
 
   it('hides the notification icon when the user is logged out', () => {

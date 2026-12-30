@@ -20,4 +20,11 @@ export class NotificationService {
       `${environment.baseUrl}/api/notifications?recipientId=${recipientId}&recipientType=${recipientType}&size=${size}`,
     );
   }
+
+  markNotificationAsRead(notificationId: number): Observable<NotificationDto> {
+    return this.http.patch<NotificationDto>(
+      `${environment.baseUrl}/api/notifications/${notificationId}/read`,
+      {},
+    );
+  }
 }
